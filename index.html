@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUHARRAMOY - Yangi yil 2027</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="scene" id="scene">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">YANGI YIL 2027</p>
+      <h1>MUHARRAMOY</h1>
+    </header>
+
+    <section class="tree-wrap" aria-label="Yangi yil archasi">
+      <img class="tree" src="assets/archa.png" alt="Nurli yangi yil archasi">
+    </section>
+
+    <section class="gifts" aria-label="Sovg'alar">
+      <button class="gift" data-gift="romashka" aria-label="Romashka guli buketi">
+        <img src="assets/sovga.png" alt="">
+      </button>
+      <button class="gift" data-gift="chipta" aria-label="Turkiyaga avia chipta">
+        <img src="assets/sovga.png" alt="">
+      </button>
+      <button class="gift" data-gift="iphone" aria-label="Yangi iPhone">
+        <img src="assets/sovga.png" alt="">
+      </button>
+      <button class="gift" data-gift="uzuk" aria-label="Oltin olmos uzuk">
+        <img src="assets/sovga.png" alt="">
+      </button>
+    </section>
+
+    <p class="greeting" id="greeting">Happy New Year 2027!</p>
+
+    <dialog id="gift-dialog">
+      <button class="close" id="close-dialog" aria-label="Yopish">&times;</button>
+      <img id="gift-image" src="" alt="">
+      <h2 id="gift-title"></h2>
+    </dialog>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

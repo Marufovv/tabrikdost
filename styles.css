@@ -1,0 +1,210 @@
+:root {
+  color-scheme: dark;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #06101f;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(2, 8, 24, .15), rgba(2, 8, 24, .72)),
+    url("assets/shahar.jpg") center 58% / cover no-repeat;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 73% 0 0;
+  background:
+    linear-gradient(180deg, rgba(12, 25, 44, .18), rgba(2, 9, 19, .96)),
+    repeating-linear-gradient(90deg, transparent 0 9%, rgba(255, 219, 143, .08) 10%, transparent 11%);
+  filter: blur(.2px);
+}
+
+#fireworks,
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#fireworks {
+  z-index: 4;
+}
+
+.stars {
+  z-index: 1;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,240,190,.8) 0 1.5px, transparent 2px);
+  background-size: 89px 89px, 137px 137px;
+  background-position: 0 0, 42px 31px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.hero {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding-top: clamp(28px, 6vh, 72px);
+  text-shadow: 0 3px 18px #000, 0 1px 2px #000;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #f8df9c;
+  letter-spacing: .38em;
+  font-size: clamp(.65rem, 1.2vw, 1rem);
+}
+
+h1 {
+  margin: 0;
+  color: #ffe0a3;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: .9;
+  background: linear-gradient(180deg, #fff9df 15%, #e9bc69 58%, #fff4c9 82%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .65));
+}
+
+.tree-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 18%;
+  width: min(47vh, 45vw);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 24px rgba(255, 193, 92, .42));
+}
+
+.tree {
+  display: block;
+  width: 100%;
+  animation: float 4s ease-in-out infinite;
+}
+
+.gifts {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: clamp(75px, 10vh, 120px);
+  display: grid;
+  grid-template-columns: repeat(4, min(8.5vw, 105px));
+  gap: clamp(18px, 5vw, 70px);
+  transform: translateX(-50%);
+}
+
+.gift {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 13px 12px rgba(0, 0, 0, .62));
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.gift:hover,
+.gift:focus-visible {
+  transform: translateY(-8px) scale(1.05);
+  filter: drop-shadow(0 17px 14px rgba(0, 0, 0, .72)) brightness(1.08);
+  outline: none;
+}
+
+.gift img {
+  display: block;
+  width: 100%;
+  height: min(11vh, 110px);
+  object-fit: contain;
+}
+
+.greeting {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: clamp(16px, 3vh, 32px);
+  width: 100%;
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff5d5;
+  font-size: clamp(1.45rem, 3.5vw, 3.2rem);
+  font-style: italic;
+  text-shadow: 0 3px 14px #000;
+}
+
+dialog {
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 226, 156, .55);
+  border-radius: 24px;
+  padding: 28px;
+  background: rgba(5, 10, 25, .94);
+  color: #fff4d2;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .78);
+}
+
+dialog::backdrop {
+  background: rgba(0, 5, 18, .76);
+  backdrop-filter: blur(7px);
+}
+
+dialog img {
+  max-width: 70%;
+  max-height: 55vh;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .65));
+}
+
+.close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2.2rem;
+  cursor: pointer;
+}
+
+@keyframes twinkle {
+  to { opacity: .55; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 700px) {
+  .tree-wrap {
+    top: 23%;
+    width: min(55vh, 72vw);
+  }
+
+  .gifts {
+    bottom: 80px;
+    grid-template-columns: repeat(4, min(17vw, 82px));
+    gap: 8px;
+  }
+
+  .gift img {
+    height: 76px;
+  }
+}

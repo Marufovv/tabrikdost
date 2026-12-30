@@ -2,6 +2,8 @@
 
 Pygame asosidagi yangi yil 2027 vizual tabriklash animatsiyasi.
 
+GitHub Pages uchun statik [web versiyasini](./index.html) ham ko‘rishingiz mumkin.
+
 ## Ishga tushirish
 
 ```bash
