@@ -18,6 +18,7 @@ const ctx = canvas.getContext("2d");
 const dialog = document.querySelector("#gift-dialog");
 const giftImage = document.querySelector("#gift-image");
 const giftTitle = document.querySelector("#gift-title");
+const scene = document.querySelector("#scene");
 let particles = [];
 let greetingIndex = 0;
 
@@ -78,7 +79,7 @@ document.querySelectorAll(".gift").forEach(button => {
 
 document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
 
-document.querySelector("#scene").addEventListener("pointerdown", event => {
+scene.addEventListener("pointerdown", event => {
   burst(event.clientX, event.clientY);
 });
 
@@ -92,9 +93,15 @@ setInterval(() => {
   greeting.textContent = greetings[greetingIndex];
 }, 5000);
 
-setInterval(() => burst(), 2200);
-
 addEventListener("resize", resize);
 resize();
-burst(innerWidth * .5, innerHeight * .35);
 animate();
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => scene.classList.add("is-ready"));
+});
+
+setTimeout(() => {
+  burst(innerWidth * .5, innerHeight * .35);
+  setInterval(() => burst(), 2400);
+}, 3200);
